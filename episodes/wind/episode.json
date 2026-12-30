@@ -12,8 +12,8 @@
     },
     {
       "id": "six",
-      "text": "At forty five kilometers an hour, the official wind scale says: umbrellas used with difficulty.",
-      "show": "At 45 kilometers an hour, the official wind scale says: umbrellas used with difficulty."
+      "text": "At forty five, the official wind scale says: umbrellas used with difficulty.",
+      "show": "At 45, the official wind scale says: umbrellas used with difficulty."
     },
     {
       "id": "hur",
@@ -47,8 +47,8 @@
     },
     {
       "id": "twist",
-      "text": "Four hundred and eighty six, inside a tornado. The fastest wind ever measured on Earth.",
-      "show": "486, inside a tornado. The fastest wind ever measured on Earth."
+      "text": "Four hundred and eighty six, inside a tornado. The fastest ever measured on Earth.",
+      "show": "486, inside a tornado. The fastest ever measured on Earth."
     },
     {
       "id": "cow",
