@@ -1,0 +1,24 @@
+{
+  hook: 4.406,
+  ten: 2.375,
+  ant: 3.607,
+  food: 1.728,
+  bed: 3.373,
+  mite: 2.636,
+  night: 0.744,
+  blood: 3.618,
+  guard: 1.651,
+  virus: 4.154,
+  paint: 1.141,
+  atom: 5.654,
+  lost: 1.049,
+  grow: 1.27,
+  big: 1.004,
+  end: 1.859
+} total 40.3
+49.46666666666667 s 1484 frames {"swat":7.181,"ant":7.681,"chef":11.438,"bed":13.666,"mite":17.239,"hug":20.475,"blood":21.869,"guard":25.637,"virus":28.188,"paint":32.542,"atom":35.083,"remote":42.286,"press":43.756,"space":44.506,"moon":46.06,"moon2":48.769,"total":49.468999999999994} hook@0.15 ten@4.706 ant@7.831 food@11.638 bed@13.766 mite@17.789 night@20.775 blood@21.969 guard@26.037 virus@28.288 paint@32.892 atom@35.183 lost@41.137 grow@42.386 big@44.856 end@46.56
+valid: shrink
+ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+sheet times, left to right, top to bottom, 8 per sheet: 0.05,1.64,3.23,4.83,6.42,8.01,9.60,11.20,12.79,14.38,15.97,17.57,19.16,20.75,22.34,23.94,25.53,27.12,28.71,30.31,31.90,33.49,35.08,36.68,38.27,39.86,41.45,43.05,44.64,46.23,47.82,49.42
+PREVIEW OK
+commit 17d40d1d8dbc6ff3cd2c63ae00832f60018c0ebd
