@@ -1,0 +1,16 @@
+# Once a day: uploads the oldest finished episode to YouTube. Does nothing until the channel is connected (lib/youtube-login.mjs).
+name: upload
+on:
+  schedule: [{ cron: "7 15 * * *" }]
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: upload }
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env: { YT_CLIENT_ID: "${{ secrets.YT_CLIENT_ID }}", YT_CLIENT_SECRET: "${{ secrets.YT_CLIENT_SECRET }}", YT_REFRESH_TOKEN: "${{ secrets.YT_REFRESH_TOKEN }}", GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: main }
+      - run: node lib/upload.mjs

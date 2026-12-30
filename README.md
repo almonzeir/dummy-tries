@@ -1,10 +1,11 @@
 # dummy-tries
 
-A code-only animation pipeline: physics → voice → 3D → video. Nothing here uses a paid service.
+A code-only animation studio: real physics → voice → 3D → sound → video. No paid service.
 
-- `lib/physics.mjs`: falls with gravity, air drag and buoyancy
-- `lib/voice.mjs`: narration with Kokoro (Apache-2.0)
-- `page/`: the three.js film; every frame depends only on its number, so parts can render on different machines
-- `lib/render.mjs`, `lib/mix.mjs`: frames, sound effects, final video
+- `PLAYBOOK.md`: how an episode is made · `IDEAS.md`: topics
+- `episodes/<id>/`: script, timing, sounds, scene · `page/`: the 3D toolkit · `lib/`: voice, timeline, render, mix, checks
+- `render.yml`: push an episode → preview → film → release (the queue) · `upload.yml`: one release a day to YouTube, once connected
 
-Run: `npm ci && node lib/voice.mjs falling && node lib/timeline.mjs falling && node lib/render.mjs --out build/picture.mp4 && node lib/mix.mjs build/picture.mp4 renders/falling.mp4`
+On your computer: `npm ci && bash lib/preview.sh ocean`, then `node lib/render.mjs --out build/picture.mp4 && node lib/mix.mjs build/picture.mp4 renders/ocean.mp4 && node lib/check.mjs renders/ocean.mp4`
+
+Voice: Kokoro (Apache-2.0). Font: Lilita One (OFL). 3D: three.js (MIT).

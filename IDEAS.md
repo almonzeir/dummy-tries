@@ -1,0 +1,19 @@
+# Topics (take one, then it counts as used once its folder exists)
+- Climbing from the ground to the edge of space (what he passes on the way, balloon grows until it pops)
+- Drilling through the Earth to the other side (heat, pressure, weightless in the centre)
+- Getting closer and closer to the Sun
+- Every speed from walking to light speed
+- The spinning machine: how many G until he passes out, compared with rides, rockets and jets
+- Shrinking from human to atom
+- The coldest places: from a freezer to almost absolute zero
+- The loudest sounds: from a whisper to a volcano
+- Jumping on every moon (on one of them he never comes down)
+- Standing in the wind: from a breeze to Neptune
+- One day on every planet
+- Falling into a black hole
+- Walking into a volcano, step by step (temperature)
+- Throwing a ball on every planet
+- The biggest waves, from a bathtub to Lituya Bay
+- What he weighs on every world, on one bathroom scale that gets worse
+- Riding a raindrop from cloud to ground
+- How long a snowman lasts on every planet

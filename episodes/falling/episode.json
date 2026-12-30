@@ -1,6 +1,7 @@
 {
   "id": "falling",
   "title": "Falling 100 meters on every planet",
+  "ready": true,
   "voice": "am_michael",
   "speed": 1.08,
   "lines": [
@@ -68,5 +69,20 @@
   "cuts": [
     0.48,
     0.95
+  ],
+  "youtube": {
+    "title": "Falling 100 Meters on Every Planet 😳",
+    "description": "A crash test dummy falls 100 meters on all eight planets. Same drop, very different landings. The speeds are calculated from real gravity and air density (NASA planetary fact sheets).\n\nWhere should we drop him next?",
+    "tags": [
+      "space",
+      "planets",
+      "physics",
+      "gravity",
+      "science",
+      "animation"
+    ]
+  },
+  "sources": [
+    "https://nssdc.gsfc.nasa.gov/planetary/factsheet/"
   ]
 }

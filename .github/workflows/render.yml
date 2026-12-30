@@ -1,34 +1,56 @@
+# Push an episode folder: you get a preview on the branch preview/<id>. With "ready": true it is also rendered,
+# checked, saved as the release <id> (the queue) and its folder is copied to main.
 name: render
 on:
+  push: { branches: [main, "claude/**"], paths: ["episodes/**"] }
   workflow_dispatch:
     inputs:
-      episode: { description: Episode id, default: falling }
-      parts: { description: Parallel machines (max 20), default: "16" }
-      blur: { description: Motion blur samples, default: "4" }
-permissions: { contents: read }
+      episode: { description: Episode id, required: true }
+permissions: { contents: write }
+concurrency: { group: "render-${{ github.ref }}", cancel-in-progress: true }
 jobs:
   prepare:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
-    outputs: { matrix: "${{ steps.m.outputs.matrix }}" }
+    timeout-minutes: 20
+    outputs: { id: "${{ steps.pick.outputs.id }}", render: "${{ steps.pick.outputs.render }}", matrix: "${{ steps.pick.outputs.matrix }}" }
     steps:
       - uses: actions/checkout@v5
+        with: { fetch-depth: 0 }
+      - id: pick
+        env: { ASKED: "${{ inputs.episode }}", GH_TOKEN: "${{ github.token }}" }
+        run: |
+          ID="$ASKED"
+          if [ -z "$ID" ]; then ID=$(git diff --name-only "origin/main...HEAD" -- episodes | cut -d/ -f2 | sort -u | head -1); fi
+          if [ -z "$ID" ]; then ID=$(git diff --name-only HEAD~1 -- episodes | cut -d/ -f2 | sort -u | head -1); fi
+          [[ "$ID" =~ ^[a-z0-9-]{3,40}$ ]] && test -f "episodes/$ID/episode.json" || { echo "no valid episode: $ID"; exit 1; }
+          READY=$(node -p "JSON.parse(require('fs').readFileSync('episodes/$ID/episode.json')).ready===true")
+          if [ -z "$ASKED" ] && gh release view "$ID" >/dev/null 2>&1; then READY=false; echo "$ID is already in the queue"; fi
+          echo "id=$ID" >> "$GITHUB_OUTPUT"; echo "render=$READY" >> "$GITHUB_OUTPUT"
+          echo "matrix=$(node -p 'JSON.stringify([...Array(16).keys()])')" >> "$GITHUB_OUTPUT"; echo "episode $ID, render $READY"
       - uses: actions/setup-node@v5
         with: { node-version: 22, cache: npm }
       - run: npm ci --no-audit --no-fund
       - uses: actions/cache@v4
         with: { path: node_modules/@huggingface/transformers/.cache, key: kokoro-v1-fp32 }
-      - run: node lib/voice.mjs "$EP" && node lib/timeline.mjs "$EP"
-        env: { EP: "${{ inputs.episode }}" }
-      - id: m
-        run: node -e 'const n=Math.min(20,+process.env.P||16);console.log("matrix="+JSON.stringify([...Array(n).keys()]))' >> "$GITHUB_OUTPUT"
-        env: { P: "${{ inputs.parts }}" }
+      - run: command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -yq ffmpeg)
+      - id: preview
+        env: { SOFT: "1", ID: "${{ steps.pick.outputs.id }}" }
+        run: bash lib/preview.sh "$ID"
+      - name: put the preview on its own branch
+        if: always() && steps.preview.outcome != 'skipped'
+        env: { ID: "${{ steps.pick.outputs.id }}", SHA: "${{ github.sha }}", TOKEN: "${{ github.token }}" }
+        run: |
+          echo "commit $SHA" >> build/preview/report.txt; cd build/preview; git init -q -b p; git add .
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Preview of $ID"
+          git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY" "p:refs/heads/preview/$ID"; rm -rf .git
       - uses: actions/upload-artifact@v4
         with: { name: prep, path: "build/", retention-days: 2 }
   render:
     needs: prepare
+    if: needs.prepare.outputs.render == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    permissions: { contents: read }
     strategy: { fail-fast: true, matrix: { part: "${{ fromJSON(needs.prepare.outputs.matrix) }}" } }
     steps:
       - uses: actions/checkout@v5
@@ -38,16 +60,17 @@ jobs:
       - run: command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -yq ffmpeg)
       - uses: actions/download-artifact@v4
         with: { name: prep, path: build }
-      - env: { SOFT: "1", PART: "${{ matrix.part }}", N: "${{ strategy.job-total }}", BLUR: "${{ inputs.blur }}" }
+      - env: { SOFT: "1", PART: "${{ matrix.part }}", N: "${{ strategy.job-total }}" }
         run: |
           F=$(node -p "JSON.parse(require('fs').readFileSync('build/timeline.json')).frames")
-          node lib/render.mjs --out "part/$(printf %02d "$PART").mp4" --start $((F*PART/N)) --end $((F*(PART+1)/N)) --blur "$BLUR"
+          node lib/render.mjs --out "part/$(printf %02d "$PART").mp4" --start $((F*PART/N)) --end $((F*(PART+1)/N)) --blur 4
       - uses: actions/upload-artifact@v4
         with: { name: "part-${{ matrix.part }}", path: part/, retention-days: 2 }
   finish:
-    needs: render
+    needs: [prepare, render]
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env: { ID: "${{ needs.prepare.outputs.id }}", GH_TOKEN: "${{ github.token }}" }
     steps:
       - uses: actions/checkout@v5
       - run: command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -yq ffmpeg)
@@ -58,9 +81,17 @@ jobs:
       - run: |
           for f in part/*.mp4; do echo "file '$PWD/$f'"; done > build/list.txt
           ffmpeg -y -v error -f concat -safe 0 -i build/list.txt -c copy build/picture.mp4
-          mkdir -p renders && node lib/mix.mjs build/picture.mp4 renders/video.mp4
-          F=$(node -p "JSON.parse(require('fs').readFileSync('build/timeline.json')).frames")
-          G=$(ffprobe -v error -count_packets -select_streams v -show_entries stream=nb_read_packets -of csv=p=0 renders/video.mp4 | tr -dc '0-9')
-          echo "frames expected $F, got $G"; test "$F" = "$G"
+          mkdir -p renders && node lib/mix.mjs build/picture.mp4 renders/video.mp4 && node lib/check.mjs renders/video.mp4
       - uses: actions/upload-artifact@v4
         with: { name: video, path: renders/video.mp4, retention-days: 7 }
+      - name: add it to the queue
+        run: |
+          TITLE=$(node -p "JSON.parse(require('fs').readFileSync('episodes/$ID/episode.json')).title")
+          cp "episodes/$ID/episode.json" renders/
+          gh release view "$ID" >/dev/null 2>&1 && gh release upload "$ID" renders/video.mp4 renders/episode.json --clobber || gh release create "$ID" renders/video.mp4 renders/episode.json --title "$TITLE" --notes "Finished episode." --target main
+      - name: copy the episode folder to main
+        if: github.ref != 'refs/heads/main'
+        run: |
+          mv "episodes/$ID" /tmp/episode; git fetch -q origin main; git checkout -qf origin/main; rm -rf "episodes/$ID"; mv /tmp/episode "episodes/$ID"; git add "episodes/$ID"
+          git diff --cached --quiet && exit 0
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Add episode $ID" && git push -q origin HEAD:main
