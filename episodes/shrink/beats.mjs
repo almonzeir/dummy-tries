@@ -5,5 +5,5 @@ export default function ({ say, L, M }) {
   M.blood = e + .35; e = say('blood', M.blood + .1); M.guard = e + .05; e = say('guard', M.guard + .4);
   M.virus = e + .5; e = say('virus', M.virus + .1); M.paint = e + .1; e = say('paint', M.paint + .35);
   M.atom = e + 1.05; e = say('atom', M.atom + .1); e = say('lost', e + .3); M.remote = e + .1; e = say('grow', M.remote + .1); M.press = e + .1;
-  M.space = M.press + .75; e = say('big', M.space + .35); M.moon = e + .2; e = say('end', M.moon + .5); M.total = e + .9;
+  M.space = M.press + .75; e = say('big', M.space + .35); M.moon = e + .2; e = say('end', M.moon + .5); M.moon2 = e + .35; M.total = e + 1.05;
 }

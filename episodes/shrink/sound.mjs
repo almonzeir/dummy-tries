@@ -34,5 +34,5 @@ export default function ({ T, M, L, SR, TAU, nz, put, lp, wind, whoosh, crash, b
   put(M.press, .06, .9, (t, st) => (nz() * .5 + sin(TAU * 300 * t)) * exp(-t * 80)); slide(M.press + .05, .85, .5, 90, 2400); whoosh(M.space - .1, 1); crash(M.space, .45);
   // space
   put(M.space, E - M.space, .2, (t, st) => sin(TAU * 49 * t) * (.7 + .3 * sin(t)) + .5 * sin(TAU * 73.5 * t) + lp(st, 'a', nz(), .01) * 3); slide(M.space + .3, .7, .1, 500, 760, 9);
-  thump(M.moon + .3, .9, 150); boing(M.moon + .31, .55, 230); for (let i = 0; i < 5; i++) bell(M.moon + .5 + i * .13, .07, 2093 + i % 2 * 400, 9);
+  thump(M.moon2, .9, 150); boing(M.moon2 + .01, .55, 200); thump(M.moon + .3, .9, 150); boing(M.moon + .31, .55, 230); for (let i = 0; i < 5; i++) bell(M.moon + .5 + i * .13, .07, 2093 + i % 2 * 400, 9);
 }
