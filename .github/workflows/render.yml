@@ -60,7 +60,7 @@ jobs:
           ffmpeg -y -v error -f concat -safe 0 -i build/list.txt -c copy build/picture.mp4
           mkdir -p renders && node lib/mix.mjs build/picture.mp4 renders/video.mp4
           F=$(node -p "JSON.parse(require('fs').readFileSync('build/timeline.json')).frames")
-          G=$(ffprobe -v error -count_packets -select_streams v -show_entries stream=nb_read_packets -of csv=p=0 renders/video.mp4)
+          G=$(ffprobe -v error -count_packets -select_streams v -show_entries stream=nb_read_packets -of csv=p=0 renders/video.mp4 | tr -dc '0-9')
           echo "frames expected $F, got $G"; test "$F" = "$G"
       - uses: actions/upload-artifact@v4
         with: { name: video, path: renders/video.mp4, retention-days: 7 }
