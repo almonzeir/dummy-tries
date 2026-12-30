@@ -1,0 +1,84 @@
+{
+  "id": "ocean",
+  "title": "Sinking to the bottom of the ocean",
+  "ready": true,
+  "voice": "am_michael",
+  "speed": 1.08,
+  "lines": [
+    {
+      "id": "hook",
+      "text": "This dummy is sinking to the bottom of the ocean. Watch his balloon.",
+      "show": "This dummy is sinking to the bottom of the ocean. Watch his balloon."
+    },
+    {
+      "id": "ten",
+      "text": "Ten meters down, the water has already squeezed it to half its size.",
+      "show": "10 meters down, the water has already squeezed it to half its size."
+    },
+    {
+      "id": "dive",
+      "text": "Three hundred and thirty two meters. The deepest scuba dive ever.",
+      "show": "332 meters. The deepest scuba dive ever."
+    },
+    {
+      "id": "dark",
+      "text": "At one thousand meters, the last sunlight is gone.",
+      "show": "At 1,000 meters, the last sunlight is gone."
+    },
+    {
+      "id": "light",
+      "text": "Oh, look. A cute little light.",
+      "show": "Oh, look. A cute little light."
+    },
+    {
+      "id": "teeth",
+      "text": "Never mind.",
+      "show": "Never mind."
+    },
+    {
+      "id": "titanic",
+      "text": "Three thousand eight hundred meters. The Titanic. And he is only a third of the way down.",
+      "show": "3,800 meters. The Titanic. And he is only a third of the way down."
+    },
+    {
+      "id": "fish",
+      "text": "Eight thousand three hundred. The deepest fish ever filmed. It does not care.",
+      "show": "8,300. The deepest fish ever filmed. It does not care."
+    },
+    {
+      "id": "bottom",
+      "text": "Finally, the bottom. Almost eleven kilometers down, with a thousand times more pressure.",
+      "show": "Finally, the bottom. Almost 11 kilometers down, with 1,000 times more pressure."
+    },
+    {
+      "id": "bag",
+      "text": "And somebody already left a plastic bag.",
+      "show": "And somebody already left a plastic bag."
+    },
+    {
+      "id": "end",
+      "text": "So, where should we send him next?",
+      "show": "So, where should we send him next?"
+    }
+  ],
+  "youtube": {
+    "title": "Sinking to the Deepest Point of the Ocean 🎈",
+    "description": "A crash test dummy sinks 10,935 meters to the bottom of the Challenger Deep, holding a balloon. The balloon shrinks exactly as the water pressure says it should.\n\nWhere should we send him next?",
+    "tags": [
+      "ocean",
+      "deep sea",
+      "mariana trench",
+      "physics",
+      "science",
+      "animation"
+    ]
+  },
+  "sources": [
+    "https://repository.library.noaa.gov/view/noaa/33477",
+    "https://www.guinnessworldrecords.com/world-records/deepest-scuba-dive-in-sea-water",
+    "https://oceanservice.noaa.gov/facts/light_travel.html",
+    "https://oceanexplorer.noaa.gov/?p=13754",
+    "https://nhm.ac.uk/discover/news/2023/april/deepest-ever-fish-filmed-depth-8336-metres.html",
+    "https://www.guinnessworldrecords.com/world-records/562338-deepest-plastic-debris-found-in-the-sea"
+  ]
+}
