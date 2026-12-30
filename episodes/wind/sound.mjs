@@ -2,7 +2,7 @@ export default function ({ T, M, L, SR, TAU, nz, put, lp, wind, whoosh, crash, b
   const E = T.dur; // the wind itself: every place has its own strength
   wind(0, M.beach, () => 15, false, .7); wind(M.beach, M.tunnel, t => 28 + 6 * Math.sin(t * 2), false, .8);
   wind(M.tunnel, M.off + .5, t => t < M.off ? 26 : 26 * Math.max(0, 1 - (t - M.off) * 2.2), true, .5); wind(M.peak, M.twist, t => 40 + 8 * Math.sin(t * 3), false, .85);
-  wind(M.twist, M.neptune, t => 48, true, .75); wind(M.neptune, E, t => 48 + 8 * Math.sin(t * 1.7), false, .7);
+  wind(M.twist, M.neptune, t => 48, true, .4); wind(M.neptune, E, t => 48 + 8 * Math.sin(t * 1.7), false, .7);
   put(0, E, .1, (t, st) => lp(st, 'a', nz(), .02) * 4); // quiet room tone under everything
   put(0, M.beach, .13, (t, st) => { const x = nz(); return (x - lp(st, 'a', x, .4)) * (.6 + .4 * Math.sin(t * 7)); }); // rain
   const flap = (a, b, r, v) => { for (let t = a; t < b; t += r * (1 + .3 * Math.sin(t * 13))) put(t, .07, v, (x, st) => lp(st, 'a', nz(), .25) * 2.4 * Math.exp(-x * 50)); }; // cloth
@@ -18,9 +18,9 @@ export default function ({ T, M, L, SR, TAU, nz, put, lp, wind, whoosh, crash, b
   squeak(M.drop, .3, .22, 1300, 500); thump(M.net, 1, 60); boing(M.net + .02, .5, 130);
   whoosh(M.peak, .6); const clink = (at, v) => { for (const f of [2100, 3370, 4900]) put(at, .22, v, t => Math.sin(TAU * f * t) * Math.exp(-t * 26)); }; for (let t = M.peak + .2, i = 0; t < M.snap; t += .23 + .1 * (i++ * 7 % 5) / 5) clink(t, .05 + .03 * (i % 3));
   clink(M.snap, .35); crash(M.snap, .3); whoosh(M.snap + .15, 1); 
-  put(M.twist, M.neptune - M.twist, .4, (t, st) => { st.p = (st.p || 0) + TAU * (41 + 5 * Math.sin(t * 2.1)) / SR; return (Math.sin(st.p) + .6 * Math.sin(st.p * 1.5)) * (.7 + .3 * Math.sin(t * 11)) + lp(st, 'a', nz(), .012) * 7; }); // the freight train
+  put(M.twist, M.neptune - M.twist, .28, (t, st) => { st.p = (st.p || 0) + TAU * (41 + 5 * Math.sin(t * 2.1)) / SR; return (Math.sin(st.p) + .6 * Math.sin(st.p * 1.5)) * (.7 + .3 * Math.sin(t * 11)) + lp(st, 'a', nz(), .012) * 7; }); // the freight train
   for (let t = M.twist + .5; t < M.neptune - .4; t += 1.15) whoosh(t, .45); whoosh(M.cow, .7);
-  put(L.cow.end + .02, .75, .6, (t, st) => { const k = t / .75; st.p = (st.p || 0) + TAU * (150 + 45 * Math.sin(Math.min(1, k * 1.2) * Math.PI) + 3 * Math.sin(t * 40)) / SR; const s = Math.tanh(3 * Math.sin(st.p)) + .4 * Math.sin(st.p * 3); return lp(st, 'm', s, .05 + .1 * Math.sin(k * Math.PI)) * 1.5 * Math.sin(k * Math.PI); }); // moo
+  put(L.cow.end + .02, .75, .42, (t, st) => { const k = t / .75; st.p = (st.p || 0) + TAU * (150 + 45 * Math.sin(Math.min(1, k * 1.2) * Math.PI) + 3 * Math.sin(t * 40)) / SR; const s = Math.tanh(3 * Math.sin(st.p)) + .4 * Math.sin(st.p * 3); return lp(st, 'm', s, .05 + .1 * Math.sin(k * Math.PI)) * 1.5 * Math.sin(k * Math.PI); }); // moo
   for (let i = 0; i < 4; i++) put(M.cow + .3 + i * .62, .5, .08, t => (Math.sin(TAU * 1240 * t) + .5 * Math.sin(TAU * 1870 * t)) * Math.exp(-t * 11), .3); // bell
   whoosh(M.neptune, .9); put(M.neptune, E - M.neptune, .14, t => Math.sin(TAU * 55 * t) * (.6 + .4 * Math.sin(t * 1.3)) + .4 * Math.sin(TAU * 82.6 * t));
   whoosh(M.back + .25, .9); thump(M.back + .55, .8, 85); boing(M.back + .57, .4, 170); flap(M.back + .1, M.back + .5, .06, .4);
