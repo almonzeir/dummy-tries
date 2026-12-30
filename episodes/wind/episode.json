@@ -1,0 +1,97 @@
+{
+  "id": "wind",
+  "title": "Standing in the wind, from a breeze to Neptune",
+  "ready": false,
+  "voice": "am_michael",
+  "speed": 1.08,
+  "lines": [
+    {
+      "id": "hook",
+      "text": "This dummy is standing in the wind. Watch his umbrella.",
+      "show": "This dummy is standing in the wind. Watch his umbrella."
+    },
+    {
+      "id": "six",
+      "text": "At forty five kilometers an hour, the official wind scale says: umbrellas used with difficulty.",
+      "show": "At 45 kilometers an hour, the official wind scale says: umbrellas used with difficulty."
+    },
+    {
+      "id": "hur",
+      "text": "One hundred and nineteen. Now it is officially a hurricane.",
+      "show": "119. Now it is officially a hurricane."
+    },
+    {
+      "id": "flam",
+      "text": "Nobody told the flamingo.",
+      "show": "Nobody told the flamingo."
+    },
+    {
+      "id": "fly",
+      "text": "Two hundred, blowing straight up, and he can fly.",
+      "show": "200, blowing straight up, and he can fly."
+    },
+    {
+      "id": "plug",
+      "text": "Until the cleaner needs the plug.",
+      "show": "Until the cleaner needs the plug."
+    },
+    {
+      "id": "peak",
+      "text": "Three hundred and seventy two. Measured on a mountain, in nineteen thirty four.",
+      "show": "372. Measured on a mountain, in 1934."
+    },
+    {
+      "id": "chain",
+      "text": "The building was chained to the rock. He is not.",
+      "show": "The building was chained to the rock. He is not."
+    },
+    {
+      "id": "twist",
+      "text": "Four hundred and eighty six, inside a tornado. The fastest wind ever measured on Earth.",
+      "show": "486, inside a tornado. The fastest wind ever measured on Earth."
+    },
+    {
+      "id": "cow",
+      "text": "The cow has done this before.",
+      "show": "The cow has done this before."
+    },
+    {
+      "id": "nep",
+      "text": "And on Neptune, about two thousand. The fastest wind in the solar system.",
+      "show": "And on Neptune, about 2,000. The fastest wind in the solar system."
+    },
+    {
+      "id": "umb",
+      "text": "At least he got his umbrella back.",
+      "show": "At least he got his umbrella back."
+    },
+    {
+      "id": "end",
+      "text": "So, where should he stand next?",
+      "show": "So, where should he stand next?"
+    }
+  ],
+  "youtube": {
+    "title": "Standing in the Wind: From 45 to 2,000 km/h 🌪️",
+    "description": "A crash test dummy stands in stronger and stronger wind: a street at 45 km/h, a hurricane, a skydiving tunnel, the famous 372 km/h gust on Mount Washington, a tornado measured by radar at 486 km/h, and Neptune at about 2,000 km/h. He would like his umbrella back.\n\nWhere should he stand next?",
+    "tags": [
+      "wind",
+      "weather",
+      "hurricane",
+      "tornado",
+      "neptune",
+      "physics",
+      "science",
+      "animation"
+    ]
+  },
+  "sources": [
+    "https://www.weather.gov/mfl/beaufort",
+    "https://www.nhc.noaa.gov/aboutsshws.php",
+    "https://en.wikipedia.org/wiki/Vertical_wind_tunnel",
+    "https://mountwashington.org/remembering-the-big-wind/",
+    "https://www.history.com/articles/strongest-wind-recorded-mount-washington",
+    "https://www.guinnessworldrecords.com/world-records/73283-fastest-wind-speed-not-surface-speed",
+    "https://coolcosmos.ipac.caltech.edu/ask/202-Which-planet-has-the-strongest-winds"
+  ]
+}
