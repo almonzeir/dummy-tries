@@ -30,7 +30,7 @@ Read `episodes/ocean/` first (the best example), then `episodes/falling/`. Never
 Bright, thick, toy-like 3D with real light and shadow: the quality of the two finished episodes is the floor. Every stage gets its own light, colours and at least one detailed prop built from many parts. Big readable shapes, expressive eyes, clear silhouettes. Move the camera or the character all the time. Use anticipation, a fast action, then a held reaction.
 
 ## Steps
-1. Read `episodes/*/episode.json` and take a topic that is clearly different from the last ones (different place, number and ending). See `IDEAS.md`; own ideas are welcome.
+1. Read `episodes/*/episode.json` and take a topic that is clearly different from the last ones (different place, number and ending). See `IDEAS.md`; own ideas are welcome. Read `RESULTS.md`: when an episode has clearly more views than the others after 48 hours, ask what its hook and number had, and use that in a new situation. Never repeat the episode.
 2. Check the facts, write the four files with `"ready": false`, and check the syntax with `node --check`.
 3. Commit only `episodes/<id>/` on the branch `claude/episode-<id>` and push. GitHub makes a preview in about 5 minutes on the branch `preview/<id>`: `sheet1.jpg` to `sheet4.jpg` and `report.txt` (its last line names your commit).
 4. **Look at every sheet like a strict art director.** Is the dummy visible and unobstructed, is anything cut off, too dark, floating, intersecting or ugly, does each picture say what the voice says, is the joke readable without sound? Fix and push again until it is really good. Normal is 3 to 6 rounds.
