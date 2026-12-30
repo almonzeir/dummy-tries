@@ -1,7 +1,7 @@
 {
   "id": "wind",
   "title": "Standing in the wind, from a breeze to Neptune",
-  "ready": false,
+  "ready": true,
   "voice": "am_michael",
   "speed": 1.08,
   "lines": [
