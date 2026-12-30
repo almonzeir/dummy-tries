@@ -4,4 +4,4 @@ Best first. Under 48 hours or under 500 views is weak evidence: do not copy or d
 
 | Episode | Age | Views | Likes per 100 views | Comments |
 |---|---|---|---|---|
-| [falling](https://youtube.com/shorts/PMd8sgPJ5jc) | 0 h | 93 | 4.3 | 0 |
+| [falling](https://youtube.com/shorts/PMd8sgPJ5jc) | 8 h | 1169 | 1.7 | 3 |
