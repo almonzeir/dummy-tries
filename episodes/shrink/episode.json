@@ -1,7 +1,7 @@
 {
   "id": "shrink",
   "title": "Shrinking to the size of an atom",
-  "ready": false,
+  "ready": true,
   "voice": "am_michael",
   "speed": 1.08,
   "lines": [
@@ -14,9 +14,9 @@
     { "id": "night", "text": "Good night.", "show": "Good night." },
     { "id": "blood", "text": "Eight thousandths. A red blood cell makes a great pool float.", "show": "8 thousandths. A red blood cell makes a great pool float." },
     { "id": "guard", "text": "The white one is security.", "show": "The white one is security." },
-    { "id": "virus", "text": "One ten thousandth. Smaller than a wave of light, so there is no color.", "show": "1 ten thousandth. Smaller than a wave of light, so there is no color." },
+    { "id": "virus", "text": "One ten thousandth. Smaller than a wave of light, so there is no color.", "show": "1 ten-thousandth. Smaller than a wave of light, so there is no color." },
     { "id": "paint", "text": "We had to paint him.", "show": "We had to paint him." },
-    { "id": "atom", "text": "One ten millionth. A single atom. Its core is still about a hundred thousand times smaller.", "show": "1 ten millionth. A single atom. Its core is still about 100,000 times smaller." },
+    { "id": "atom", "text": "One ten millionth. A single atom. Its core is still about a hundred thousand times smaller.", "show": "1 ten-millionth. A single atom. Its core is still about 100,000 times smaller." },
     { "id": "lost", "text": "He is still looking.", "show": "He is still looking." },
     { "id": "grow", "text": "Okay, back to normal.", "show": "Okay, back to normal." },
     { "id": "big", "text": "A bit too big.", "show": "A bit too big." },
@@ -24,7 +24,7 @@
   ],
   "youtube": {
     "title": "Shrinking Down to the Size of an Atom 🔬",
-    "description": "A crash test dummy shrinks from cat toy to ant, dust mite, blood cell, virus and finally a single atom, 0.0000001 millimeters. Then somebody presses the wrong button.\n\nEvery size is real. The colors below the wavelength of light are not, so we painted him.\n\nWhat size should he try next?",
+    "description": "A crash test dummy shrinks from cat toy to ant, dust mite, blood cell, virus and finally a single atom, 0.0000001 millimeters. Then somebody presses the wrong button.\n\nEvery size on the counter is real. The colors below the wavelength of light are not, so we painted him.\n\nWhat size should he try next?",
     "tags": ["size comparison", "atom", "microscopic", "ant", "dust mite", "blood cell", "virus", "physics", "science", "animation"]
   },
   "sources": [
