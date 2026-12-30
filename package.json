@@ -1,0 +1,1 @@
+{"name":"dummy-tries","private":true,"type":"module","dependencies":{"@fontsource/lilita-one":"^6.0.0","kokoro-js":"^1.2.1","puppeteer-core":"^24.43.1","three":"^0.180.0"}}

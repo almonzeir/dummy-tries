@@ -1,0 +1,66 @@
+name: render
+on:
+  workflow_dispatch:
+    inputs:
+      episode: { description: Episode id, default: falling }
+      parts: { description: Parallel machines (max 20), default: "16" }
+      blur: { description: Motion blur samples, default: "4" }
+permissions: { contents: read }
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs: { matrix: "${{ steps.m.outputs.matrix }}" }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - uses: actions/cache@v4
+        with: { path: node_modules/@huggingface/transformers/.cache, key: kokoro-v1-fp32 }
+      - run: node lib/voice.mjs "$EP" && node lib/timeline.mjs "$EP"
+        env: { EP: "${{ inputs.episode }}" }
+      - id: m
+        run: node -e 'const n=Math.min(20,+process.env.P||16);console.log("matrix="+JSON.stringify([...Array(n).keys()]))' >> "$GITHUB_OUTPUT"
+        env: { P: "${{ inputs.parts }}" }
+      - uses: actions/upload-artifact@v4
+        with: { name: prep, path: "build/", retention-days: 2 }
+  render:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy: { fail-fast: true, matrix: { part: "${{ fromJSON(needs.prepare.outputs.matrix) }}" } }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, cache: npm }
+      - run: npm ci --no-audit --no-fund --ignore-scripts
+      - run: command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -yq ffmpeg)
+      - uses: actions/download-artifact@v4
+        with: { name: prep, path: build }
+      - env: { SOFT: "1", PART: "${{ matrix.part }}", N: "${{ strategy.job-total }}", BLUR: "${{ inputs.blur }}" }
+        run: |
+          F=$(node -p "JSON.parse(require('fs').readFileSync('build/timeline.json')).frames")
+          node lib/render.mjs --out "part/$(printf %02d "$PART").mp4" --start $((F*PART/N)) --end $((F*(PART+1)/N)) --blur "$BLUR"
+      - uses: actions/upload-artifact@v4
+        with: { name: "part-${{ matrix.part }}", path: part/, retention-days: 2 }
+  finish:
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - run: command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -yq ffmpeg)
+      - uses: actions/download-artifact@v4
+        with: { name: prep, path: build }
+      - uses: actions/download-artifact@v4
+        with: { pattern: part-*, path: part, merge-multiple: true }
+      - run: |
+          for f in part/*.mp4; do echo "file '$PWD/$f'"; done > build/list.txt
+          ffmpeg -y -v error -f concat -safe 0 -i build/list.txt -c copy build/picture.mp4
+          mkdir -p renders && node lib/mix.mjs build/picture.mp4 renders/video.mp4
+          F=$(node -p "JSON.parse(require('fs').readFileSync('build/timeline.json')).frames")
+          G=$(ffprobe -v error -count_packets -select_streams v -show_entries stream=nb_read_packets -of csv=p=0 renders/video.mp4)
+          echo "frames expected $F, got $G"; test "$F" = "$G"
+      - uses: actions/upload-artifact@v4
+        with: { name: video, path: renders/video.mp4, retention-days: 7 }

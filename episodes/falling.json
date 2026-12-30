@@ -1,0 +1,72 @@
+{
+  "id": "falling",
+  "title": "Falling 100 meters on every planet",
+  "voice": "am_michael",
+  "speed": 1.08,
+  "lines": [
+    {
+      "id": "hook",
+      "text": "This dummy is falling one hundred meters, on every planet.",
+      "show": "This dummy is falling 100 meters on every planet."
+    },
+    {
+      "id": "earth",
+      "text": "On Earth, he hits the ground at a hundred and thirty seven kilometers an hour.",
+      "show": "On Earth, he hits the ground at 137 km/h."
+    },
+    {
+      "id": "mercury",
+      "text": "On Mercury, gravity is weak. The fall takes seven whole seconds.",
+      "show": "On Mercury, gravity is weak. The fall takes 7 whole seconds."
+    },
+    {
+      "id": "mercury2",
+      "text": "Still ninety eight.",
+      "show": "Still 98."
+    },
+    {
+      "id": "mars",
+      "text": "Mars? Almost the exact same crash.",
+      "show": "Mars? Almost the exact same crash."
+    },
+    {
+      "id": "jupiter",
+      "text": "Jupiter pulls him two and a half times harder than Earth.",
+      "show": "Jupiter pulls him 2.5 times harder than Earth."
+    },
+    {
+      "id": "jupiter2",
+      "text": "But there is no ground. He just keeps falling, until the pressure crushes him.",
+      "show": "But there is no ground. He just keeps falling, until the pressure crushes him."
+    },
+    {
+      "id": "giants",
+      "text": "Saturn, Uranus, Neptune? No ground there either.",
+      "show": "Saturn, Uranus, Neptune? No ground there either."
+    },
+    {
+      "id": "venus",
+      "text": "But Venus is weird. The air is so thick, it catches him.",
+      "show": "But Venus is weird. The air is so thick, it catches him."
+    },
+    {
+      "id": "venus2",
+      "text": "Just twenty five kilometers an hour. The softest landing of them all.",
+      "show": "Just 25 km/h. The softest landing of them all."
+    },
+    {
+      "id": "melt",
+      "text": "Too bad it's four hundred and sixty four degrees.",
+      "show": "Too bad it's 464 degrees."
+    },
+    {
+      "id": "end",
+      "text": "So, where should we drop him next?",
+      "show": "So, where should we drop him next?"
+    }
+  ],
+  "cuts": [
+    0.48,
+    0.95
+  ]
+}
