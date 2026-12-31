@@ -1,3 +1,5 @@
 [
- {"day":"2026-12-30","id":"falling","hours":8,"views":1169,"likes":20,"comments":3}
+ {"day":"2026-12-30","id":"falling","hours":8,"views":1169,"likes":20,"comments":3},
+ {"day":"2026-12-31","id":"falling","hours":33,"views":1186,"likes":20,"comments":3},
+ {"day":"2026-12-31","id":"ocean","hours":0,"views":0,"likes":0,"comments":0}
 ]
