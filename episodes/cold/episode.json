@@ -1,0 +1,43 @@
+{
+  "id": "cold",
+  "title": "Getting colder, down to almost absolute zero",
+  "ready": false,
+  "voice": "am_michael",
+  "speed": 1.08,
+  "lines": [
+    { "id": "hook", "text": "This dummy is getting colder, all the way to absolute zero. The ice cream is fine.", "show": "This dummy is getting colder, all the way to absolute zero. The ice cream is fine." },
+    { "id": "ant", "text": "Minus eighty nine. The coldest air ever measured on Earth.", "show": "Minus 89. The coldest air ever measured on Earth." },
+    { "id": "peng", "text": "Even the penguins live somewhere warmer.", "show": "Even the penguins live somewhere warmer." },
+    { "id": "titan", "text": "Minus one hundred and eighty. On Titan, the air is so thick, a person could fly like a bird.", "show": "Minus 180. On Titan, the air is so thick, a person could fly like a bird." },
+    { "id": "lake", "text": "And the lakes are liquid natural gas.", "show": "And the lakes are liquid natural gas." },
+    { "id": "moon", "text": "About minus two hundred and fifty. A crater on the Moon, where the Sun never rises.", "show": "About minus 250. A crater on the Moon, where the Sun never rises." },
+    { "id": "solar", "text": "His lamp is solar powered.", "show": "His lamp is solar powered." },
+    { "id": "helium", "text": "Minus two hundred and seventy one. Now liquid helium climbs out of its own cup.", "show": "Minus 271. Now liquid helium climbs out of its own cup." },
+    { "id": "neb", "text": "Minus two hundred and seventy two. The Boomerang Nebula, the coldest known place in space.", "show": "Minus 272. The Boomerang Nebula, the coldest known place in space." },
+    { "id": "back", "text": "They always come back.", "show": "They always come back." },
+    { "id": "rec", "text": "And the lab record? Thirty eight trillionths of a degree above absolute zero.", "show": "And the lab record? 38 trillionths of a degree above absolute zero." },
+    { "id": "warm", "text": "Okay, warm him up.", "show": "Okay, warm him up." },
+    { "id": "melt", "text": "The ice cream is not fine.", "show": "The ice cream is not fine." },
+    { "id": "end", "text": "So, how hot should he go next?", "show": "So, how hot should he go next?" }
+  ],
+  "youtube": {
+    "title": "Getting Colder Until Absolute Zero 🥶",
+    "description": "A crash test dummy and his ice cream get colder and colder: a kitchen freezer at -18 °C, the coldest air ever measured on Earth, Saturn's moon Titan, a crater on the Moon where the Sun never rises, liquid helium that climbs out of its cup, the Boomerang Nebula, and a lab record just 38 trillionths of a degree above absolute zero. Then we warm him up. Sorry, ice cream.\n\nHow hot should he go next?",
+    "tags": ["absolute zero", "coldest", "temperature", "antarctica", "titan", "moon", "helium", "physics", "science", "animation"]
+  },
+  "sources": [
+    "https://food.unl.edu/article/refrigerator-and-freezer-storage",
+    "https://wmo.int/asu-map?map=Temp_020",
+    "https://en.wikipedia.org/wiki/Wildlife_of_Antarctica",
+    "https://www.jpl.nasa.gov/news/the-mysterious-lakes-on-saturns-moon-titan/",
+    "https://www.planetary.org/articles/what-would-it-be-like-to-stand-on-the-surface-of-titan",
+    "https://journals.le.ac.uk/index.php/pst/article/view/997",
+    "https://www.space.com/7311-moon-craters-coldest-place-solar-system.html",
+    "https://science.nasa.gov/image-detail/hermite",
+    "https://www.scientificamerican.com/article/superfluid-can-climb-walls/",
+    "https://en.wikipedia.org/wiki/Superfluid_helium-4",
+    "https://www.jpl.nasa.gov/news/ghostly-specter-haunts-the-coldest-place-in-the-universe/",
+    "https://phys.org/news/2021-10-coldest-temperature38-picokelvins.html",
+    "https://www.guinnessworldrecords.com/world-records/lowest-manmade-temperature"
+  ]
+}
