@@ -1,0 +1,22 @@
+{
+  hook: 4.627,
+  ant: 3.563,
+  peng: 2.098,
+  titan: 5.814,
+  lake: 2.153,
+  moon: 4.804,
+  solar: 1.566,
+  helium: 4.865,
+  neb: 3.425,
+  back: 1.251,
+  rec: 4.773,
+  warm: 1.195,
+  melt: 1.609,
+  end: 1.792
+} total 43.5
+52.93333333333333 s 1588 frames {"ant":5.077,"peng":7.84,"wave":10.888,"topple":11.388,"tok":11.888,"titan":12.588,"stall":18.502,"splash":20.305,"moon":21.555,"click":26.509,"dark":28.325,"helium":29.375,"hat":34.49,"neb":35.24,"throw":36.34,"bonk":40.366,"rec":41.116,"dryer":46.934,"free":48.184,"puddle":49.593,"total":52.934999999999995} hook@0.15 ant@5.177 peng@8.94 titan@12.688 lake@18.702 moon@21.655 solar@26.709 helium@29.475 neb@35.34 back@39.015 rec@41.216 warm@46.239 melt@48.284 end@50.243
+valid: cold
+ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+sheet times, left to right, top to bottom, 8 per sheet: 0.05,1.75,3.46,5.16,6.87,8.57,10.28,11.98,13.68,15.39,17.09,18.80,20.50,22.21,23.91,25.61,27.32,29.02,30.73,32.43,34.14,35.84,37.54,39.25,40.95,42.66,44.36,46.07,47.77,49.47,51.18,52.88
+PREVIEW OK
+commit e60969b49a2f4a1a1cf33ffba9956312ace250a3
