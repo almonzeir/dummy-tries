@@ -1,7 +1,7 @@
 {
   "id": "cold",
   "title": "Getting colder, down to almost absolute zero",
-  "ready": false,
+  "ready": true,
   "voice": "am_michael",
   "speed": 1.08,
   "lines": [
