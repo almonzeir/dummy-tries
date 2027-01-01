@@ -1,0 +1,17 @@
+# Right after the YouTube upload, and once more at 10 AM Malaysia time: posts the next episode to TikTok. Does nothing until BUFFER_API_KEY is saved.
+name: tiktok
+on:
+  workflow_run: { workflows: [upload], types: [completed] }
+  schedule: [{ cron: "0 2 * * *" }]
+  workflow_dispatch: { inputs: { dry: { description: "Only check, post nothing", type: boolean, default: false } } }
+permissions: { contents: read }
+concurrency: { group: tiktok }
+jobs:
+  tiktok:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env: { BUFFER_API_KEY: "${{ secrets.BUFFER_API_KEY }}" }
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: main }
+      - run: node lib/tiktok.mjs ${{ inputs.dry && '--dry' || '' }}
