@@ -1,0 +1,23 @@
+{
+  hook: 3.143,
+  miss: 1.111,
+  plan: 1.467,
+  moon: 2.903,
+  stuck: 1.015,
+  io: 2.879,
+  lift: 3.36,
+  mallow: 1.556,
+  enc: 5.389,
+  knit: 1.112,
+  mir: 4.332,
+  mat: 2.403,
+  dim: 6.588,
+  dunk: 1.427,
+  end: 1.866
+} total 40.6
+48.733333333333334 s 1462 frames {"j2":2.543,"bonk":3.383,"moon":6.811,"up":7.111,"stuck":10.251,"io":11.966,"hop":12.065999999999999,"erupt":15.045,"char":18.805,"enc":21.411,"mir":28.812,"fall":31.337920000000004,"mat":33.444,"hit":34.74550000000001,"ball":35.24550000000001,"dim":36.447,"leap":40.63156,"orb":43.335,"slam":45.112,"total":48.728} hook@0.15 miss@3.683 plan@5.044 moon@6.911 stuck@10.451 io@12.066 lift@15.295 mallow@19.355 enc@21.511 knit@27.15 mir@28.912 mat@33.544 dim@36.547 dunk@43.785 end@45.962
+valid: dunk
+ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+sheet times, left to right, top to bottom, 8 per sheet: 0.05,1.62,3.19,4.76,6.33,7.89,9.46,11.03,12.60,14.17,15.74,17.31,18.88,20.44,22.01,23.58,25.15,26.72,28.29,29.86,31.43,33.00,34.56,36.13,37.70,39.27,40.84,42.41,43.98,45.55,47.11,48.68
+PREVIEW OK
+commit 8862f73b543d189b4c80ec899144b5b4b30f2cff
