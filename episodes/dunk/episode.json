@@ -1,0 +1,38 @@
+{
+  "id": "dunk",
+  "title": "Trying to dunk on smaller and smaller moons",
+  "ready": false,
+  "voice": "am_michael",
+  "speed": 1.08,
+  "lines": [
+    { "id": "hook", "text": "This dummy is trying to dunk. He can jump half a meter.", "show": "This dummy is trying to dunk. He can jump half a meter." },
+    { "id": "miss", "text": "It is not enough.", "show": "It is not enough." },
+    { "id": "plan", "text": "So, let's try some moons.", "show": "So, let's try some moons." },
+    { "id": "moon", "text": "On our Moon, the same jump goes three meters high.", "show": "On our Moon, the same jump goes 3 meters high." },
+    { "id": "stuck", "text": "A bit too high.", "show": "A bit too high." },
+    { "id": "io", "text": "This is Io, the most volcanic world we know.", "show": "This is Io, the most volcanic world we know." },
+    { "id": "lift", "text": "Its volcanoes jump almost four hundred kilometers.", "show": "Its volcanoes jump almost 400 kilometers." },
+    { "id": "mallow", "text": "The marshmallow is perfect.", "show": "The marshmallow is perfect." },
+    { "id": "enc", "text": "On Enceladus, he jumps forty three meters. He is in the air for fifty five seconds.", "show": "On Enceladus, he jumps 43 meters. He is in the air for 55 seconds." },
+    { "id": "knit", "text": "So he learned to knit.", "show": "So he learned to knit." },
+    { "id": "mir", "text": "Miranda has the highest cliff we know. The fall takes about twelve minutes.", "show": "Miranda has the highest cliff we know. The fall takes about 12 minutes." },
+    { "id": "mat", "text": "We put down a mattress. The ball found it.", "show": "We put down a mattress. The ball found it." },
+    { "id": "dim", "text": "And Dimorphos is a moon only one hundred and fifty meters wide. One jump, and he never comes down.", "show": "And Dimorphos is a moon only 150 meters wide. One jump, and he never comes down." },
+    { "id": "dunk", "text": "But he can finally dunk.", "show": "But he can finally dunk." },
+    { "id": "end", "text": "So, which sport should he try next?", "show": "So, which sport should he try next?" }
+  ],
+  "youtube": {
+    "title": "He Can't Dunk on Earth, So We Tried Other Moons 🏀",
+    "description": "A crash test dummy jumps 0.5 meters on Earth. That is not enough to dunk. So he takes the same jump to our Moon (3 m), volcanic Io, icy Enceladus (43 m, 55 seconds in the air), the giant cliff on Miranda, and Dimorphos, a moon only about 150 meters wide, where you never come back down.\n\nThe jump heights are calculated from the real gravity of each moon, with the same push-off speed every time.\n\nWhich sport should he try next?",
+    "tags": ["moon", "gravity", "basketball", "dunk", "space", "io", "enceladus", "miranda", "physics", "science", "animation"]
+  },
+  "sources": [
+    "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html",
+    "https://www.jpl.nasa.gov/news/spacecraft-at-io-sees-and-sniffs-tallest-volcanic-plume/",
+    "https://www.planetary.org/worlds/enceladus",
+    "https://www.jpl.nasa.gov/news/cassini-spacecraft-reveals-101-geysers-and-more-on-icy-saturn-moon",
+    "https://apod.nasa.gov/apod/ap201129.html",
+    "https://en.wikipedia.org/wiki/Dimorphos",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC10115643/table/Tab1"
+  ]
+}
